@@ -8,8 +8,15 @@ import Cart from './pages/Cart';
 import {
   getRestaurants,
   getRestaurantById,
-  getMenuItems
+  getMenuItems,
+  createRestaurant,
+  updateRestaurant,
+  deleteRestaurant,
+  createMenuItem,
+  updateMenuItem,
+  deleteMenuItem
 } from './services/restaurantService';
+import RestaurantReviews from './pages/RestaurantReviews';
 import './App.css';
 
 function Home() {
@@ -237,6 +244,9 @@ function RestaurantDetails() {
       <button onClick={() => navigate(`/restaurants/${id}/menu`)}>
         View Menu
       </button>
+      <button onClick={() => navigate(`/restaurants/${id}/reviews`)}>
+        View Reviews
+      </button>
     </div>
   );
 }
@@ -327,6 +337,64 @@ function RestaurantManagement() {
     loadRestaurants();
   }, []);
 
+  const getToken = () => localStorage.getItem('token');
+
+  const toRequest = (form, isActive) => ({
+    name: form.name,
+    cuisineCategory: form.cuisineCategory,
+    deliveryFee: Number(form.deliveryFee),
+    estimatedDeliveryMinutes: Number(form.estimatedDeliveryMinutes),
+    isActive
+  });
+
+  async function handleAddRestaurant(e) {
+    e.preventDefault();
+
+    try {
+      const created = await createRestaurant(toRequest(newRestaurant, true), getToken());
+      setRestaurants((prev) => [...prev, created]);
+      setNewRestaurant({
+        name: '',
+        cuisineCategory: '',
+        deliveryFee: '',
+        estimatedDeliveryMinutes: ''
+      });
+    } catch (err) {
+      alert(err.message);
+    }
+  }
+
+  async function handleSaveRestaurant(restaurant) {
+    try {
+      const updated = await updateRestaurant(
+        restaurant.restaurantId,
+        toRequest(editedRestaurant, restaurant.isActive),
+        getToken()
+      );
+      setRestaurants((prev) =>
+        prev.map((r) => (r.restaurantId === updated.restaurantId ? updated : r))
+      );
+      setEditingRestaurantId(null);
+    } catch (err) {
+      alert(err.message);
+    }
+  }
+
+  async function handleDeactivate(restaurant) {
+    if (!window.confirm(`Are you sure you want to deactivate ${restaurant.name}?`)) {
+      return;
+    }
+
+    try {
+      await deleteRestaurant(restaurant.restaurantId, getToken());
+      setRestaurants((prev) =>
+        prev.filter((r) => r.restaurantId !== restaurant.restaurantId)
+      );
+    } catch (err) {
+      alert(err.message);
+    }
+  }
+
   if (loading) {
     return <p>Loading restaurants...</p>;
   }
@@ -340,7 +408,7 @@ function RestaurantManagement() {
       <h1>Restaurant Management</h1>
       <form
         className="management-form"
-        onSubmit={(e) => e.preventDefault()}
+        onSubmit={handleAddRestaurant}
       >
         <h2>Add New Restaurant</h2>
 
@@ -454,6 +522,9 @@ function RestaurantManagement() {
                   }
                 />
 
+                <button type="button" onClick={() => handleSaveRestaurant(restaurant)}>
+                  Save
+                </button>
                 <button
                   type="button"
                   onClick={() => setEditingRestaurantId(null)}
@@ -485,20 +556,7 @@ function RestaurantManagement() {
                 >
                   Edit
                 </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const confirmed = window.confirm(
-                      `Are you sure you want to deactivate ${restaurant.name}?`
-                    );
-
-                    if (confirmed) {
-                      alert(
-                        'Deactivate functionality will be connected after authentication integration.'
-                      );
-                    }
-                  }}
-                >
+                <button type="button" onClick={() => handleDeactivate(restaurant)}>
                   Deactivate
                 </button>
               </>
@@ -604,6 +662,64 @@ function MenuManagement() {
     }
   }
 
+  const getToken = () => localStorage.getItem('token');
+
+  async function handleAddItem(e) {
+    e.preventDefault();
+
+    if (!selectedRestaurantId) {
+      alert('Please select a restaurant first.');
+      return;
+    }
+
+    try {
+      const created = await createMenuItem(
+        selectedRestaurantId,
+        { ...newItem, price: Number(newItem.price) },
+        getToken()
+      );
+      setMenuItems((prev) => [...prev, created]);
+      setNewItem({
+        title: '',
+        description: '',
+        price: '',
+        imageUrl: '',
+        isAvailable: true
+      });
+    } catch (err) {
+      alert(err.message);
+    }
+  }
+
+  async function handleSaveItem(id) {
+    try {
+      const updated = await updateMenuItem(
+        id,
+        { ...editedItem, price: Number(editedItem.price) },
+        getToken()
+      );
+      setMenuItems((prev) =>
+        prev.map((m) => (m.menuItemId === id ? updated : m))
+      );
+      setEditingItemId(null);
+    } catch (err) {
+      alert(err.message);
+    }
+  }
+
+  async function handleDeleteItem(item) {
+    if (!window.confirm(`Are you sure you want to delete ${item.title}?`)) {
+      return;
+    }
+
+    try {
+      await deleteMenuItem(item.menuItemId, getToken());
+      setMenuItems((prev) => prev.filter((m) => m.menuItemId !== item.menuItemId));
+    } catch (err) {
+      alert(err.message);
+    }
+  }
+
   return (
     <div>
       <h1>Menu Management</h1>
@@ -627,7 +743,7 @@ function MenuManagement() {
         </select>
       </div>
 
-      <form className="search-form" onSubmit={(e) => e.preventDefault()}>
+      <form className="search-form" onSubmit={handleAddItem}>
         <h2>Add New Menu Item</h2>
 
         <input
@@ -784,6 +900,9 @@ function MenuManagement() {
                     Available
                   </label>
 
+                  <button type="button" onClick={() => handleSaveItem(item.menuItemId)}>
+                    Save
+                  </button>
                   <button type="button" onClick={() => setEditingItemId(null)}>
                     Cancel
                   </button>
@@ -812,18 +931,7 @@ function MenuManagement() {
                   >
                     Edit
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const confirmed = window.confirm(
-                        `Are you sure you want to delete ${item.title}?`
-                      );
-
-                      if (confirmed) {
-                        alert('Delete functionality will be connected after authentication integration.');
-                      }
-                    }}
-                  >
+                  <button type="button" onClick={() => handleDeleteItem(item)}>
                     Delete
                   </button>
                 </>
@@ -860,6 +968,7 @@ function App() {
           <Route path="search" element={<SearchRestaurants />} />
           <Route path="restaurants/:id" element={<RestaurantDetails />} />
           <Route path="restaurants/:id/menu" element={<MenuDisplay />} />
+          <Route path="restaurants/:id/reviews" element={<RestaurantReviews />} />
           <Route path="manage/restaurants" element={<RestaurantManagement />} />
           <Route path="manage/menu" element={<MenuManagement />} />
         </Route>

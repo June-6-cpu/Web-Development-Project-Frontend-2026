@@ -276,3 +276,7 @@
   margin-right: 10px;
   margin-top: 10px;
 }
+
+.restaurant-details button + button {
+  margin-left: 8px;
+}
