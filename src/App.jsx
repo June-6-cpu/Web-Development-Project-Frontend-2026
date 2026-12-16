@@ -1,9 +1,9 @@
-
 import { Link, Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import Cart from './pages/Cart';
 import './App.css';
 
 function Home() {
@@ -16,6 +16,7 @@ function Home() {
       <p>Email: {user?.email}</p>
       <p>Role: {user?.role}</p>
 
+      <p><Link to="/cart">Go to my cart</Link></p>
       <button onClick={logout}>Logout</button>
     </div>
   );
@@ -26,17 +27,9 @@ function App() {
 
   return (
     <Routes>
-      <Route
-        path="/"
-        element={
-          user ? (
-            <ProtectedRoute />
-          ) : (
-            <Navigate to="/login" replace />
-          )
-        }
-      >
+      <Route path="/" element={<ProtectedRoute />}>
         <Route index element={<Home />} />
+        <Route path="cart" element={<Cart />} />
       </Route>
 
       <Route
