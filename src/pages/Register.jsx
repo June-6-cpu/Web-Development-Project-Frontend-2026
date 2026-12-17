@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import '../Auth.css';
 
 function Register() {
   const { register } = useAuth();
@@ -39,65 +40,86 @@ function Register() {
     }
   }
 
-  return (
-    <div>
-      <h1>Create Account</h1>
+  
+return (
+  <div className="auth-page">
+    <div className="auth-card">
 
-      <form onSubmit={handleSubmit}>
-        <div>
+      <h1 className="auth-heading">Create Account</h1>
+
+      <p className="auth-subtitle">
+        Join Talabat and get your favourite food delivered.
+      </p>
+
+      <form className="auth-form" onSubmit={handleSubmit}>
+
+        <div className="auth-field">
           <label>Full Name</label>
           <input
             name="fullName"
+            placeholder="Enter your full name"
             value={formData.fullName}
             onChange={handleChange}
             required
           />
         </div>
 
-        <div>
-          <label>Email</label>
+        <div className="auth-field">
+          <label>Email Address</label>
           <input
             name="email"
             type="email"
+            placeholder="Enter your email"
             value={formData.email}
             onChange={handleChange}
             required
           />
         </div>
 
-        <div>
+        <div className="auth-field">
           <label>Phone Number</label>
           <input
             name="phoneNumber"
+            type="tel"
+            placeholder="Enter your phone number"
             value={formData.phoneNumber}
             onChange={handleChange}
             required
           />
         </div>
 
-        <div>
+        <div className="auth-field">
           <label>Password</label>
           <input
             name="password"
             type="password"
+            placeholder="Create a password"
             value={formData.password}
             onChange={handleChange}
             required
           />
         </div>
 
-        {error && <p style={{ color: 'red' }}>{error}</p>}
+        {error && <p className="auth-error">{error}</p>}
 
-        <button type="submit" disabled={submitting}>
+        <button
+          className="auth-submit"
+          type="submit"
+          disabled={submitting}
+        >
           {submitting ? 'Creating account...' : 'Register'}
         </button>
+
       </form>
 
-      <p>
+      <p className="auth-footer">
         Already have an account? <Link to="/login">Login</Link>
       </p>
+
     </div>
-  );
+  </div>
+);
+
 }
 
 export default Register;
