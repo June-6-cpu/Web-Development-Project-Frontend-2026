@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import '../Auth.css';
 
 function Login() {
   const { login } = useAuth();
@@ -27,43 +28,61 @@ function Login() {
     }
   }
 
-  return (
-    <div>
-      <h1>Login</h1>
+ 
+return (
+  <div className="auth-page">
+    <div className="auth-card">
 
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label>Email</label>
+      <h1 className="auth-heading">Welcome Back!</h1>
+
+      <p className="auth-subtitle">
+        Login to your Talabat account and enjoy your favourite food.
+      </p>
+
+      <form className="auth-form" onSubmit={handleSubmit}>
+
+        <div className="auth-field">
+          <label>Email Address</label>
           <input
             type="email"
+            placeholder="Enter your email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
         </div>
 
-        <div>
+        <div className="auth-field">
           <label>Password</label>
           <input
             type="password"
+            placeholder="Enter your password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
           />
         </div>
 
-        {error && <p style={{ color: 'red' }}>{error}</p>}
+        {error && <p className="auth-error">{error}</p>}
 
-        <button type="submit" disabled={submitting}>
+        <button
+          className="auth-submit"
+          type="submit"
+          disabled={submitting}
+        >
           {submitting ? 'Logging in...' : 'Login'}
         </button>
+
       </form>
 
-      <p>
+      <p className="auth-footer">
         Don't have an account? <Link to="/register">Register</Link>
       </p>
+
     </div>
-  );
+  </div>
+);
+
 }
 
 export default Login;
