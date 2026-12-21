@@ -1,6 +1,6 @@
 
 import { createContext, useContext, useEffect, useState } from 'react';
-import { authService } from '../services/AuthService';
+import { authService } from '../services/authService';
 
 const AuthContext = createContext(null);
 
