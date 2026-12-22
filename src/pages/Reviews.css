@@ -1,28 +1,41 @@
-.reviews-page { max-width: 600px; margin: 0 auto; padding: 24px 16px; text-align: left; }
+.reviews-page { max-width: 850px; margin: 0 auto; padding: 40px 24px 60px; text-align: left; }
 
-.rating-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-.rating-summary p { margin: 0; opacity: 0.7; }
-.average { font-size: 2.5rem; }
+.rating-summary,
+.review-form,
+.review-card,
+.empty {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
 
-.star { color: #bbb; font-size: 1.4rem; line-height: 1; }
-.star.filled { color: #f5a623; }
+.rating-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 24px; margin-bottom: 20px; }
+.rating-summary p { margin: 0; color: var(--text-muted); }
+.average { font-size: 2.5rem; font-weight: 800; color: var(--primary); }
+
+.star { color: #c9ccd2; font-size: 1.4rem; line-height: 1; }
+.star.filled { color: var(--primary); }
 button.star { background: none; border: none; padding: 2px; cursor: pointer; font-size: 2rem; }
 
-.review-form { display: grid; gap: 12px; margin-bottom: 32px; padding: 16px; border: 1px solid #ddd; border-radius: 12px; }
-.review-form input,
-.review-form textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; font: inherit; }
-.review-form textarea { resize: vertical; }
-.review-form button[type="submit"] { padding: 12px; border: none; border-radius: 8px; background: #d9480f; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
-.review-form button[type="submit"]:hover { background: #b83c0b; }
-.review-form :focus-visible { outline: 2px solid #d9480f; outline-offset: 2px; }
+.review-form { display: grid; gap: 12px; padding: 28px; margin-bottom: 30px; border-top: 5px solid var(--primary); border-radius: 16px; }
 
-.error { margin: 0; color: #d6336c; }
-.empty { opacity: 0.7; }
+.review-form textarea,
+.review-edit textarea { width: 100%; padding: 12px; border: 1px solid var(--input-border); border-radius: var(--radius-small); font: inherit; resize: vertical; }
 
-.review-card { padding: 16px 0; border-bottom: 1px solid #ddd; }
-.review-card small { opacity: 0.6; margin-left: 8px; }
+.review-form button[type="submit"] { justify-self: start; padding: 12px 28px; border: none; border-radius: var(--radius-small); background: var(--primary); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.review-form button[type="submit"]:hover { background: var(--primary-hover); }
+
+.review-form textarea:focus-visible,
+.review-edit textarea:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.error { margin: 0; color: #c62828; }
+.empty { padding: 24px; margin: 0 0 20px; color: var(--text-muted); text-align: center; }
+
+.review-card { padding: 20px 24px; margin-bottom: 16px; border-left: 5px solid var(--primary); }
+.review-card small { color: var(--text-muted); margin-left: 8px; }
 .review-card p { margin: 8px 0 0; overflow-wrap: anywhere; }
 
-.review-actions { display: flex; gap: 8px; margin-top: 8px; }
-.review-actions button { padding: 6px 14px; border: 1px solid #ccc; border-radius: 8px; background: #fff; color: #222; font: inherit; cursor: pointer; }
-.review-edit textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; font: inherit; }
+.review-actions { display: flex; gap: 8px; margin-top: 12px; }
+.review-actions button { padding: 8px 16px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.review-actions button:hover { border-color: var(--primary); color: var(--primary-hover); }

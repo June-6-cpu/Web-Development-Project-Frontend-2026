@@ -1,5 +1,4 @@
-
-import { Navigate, Outlet } from 'react-router-dom';
+import { Link, Navigate, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 function ProtectedRoute({ allowedRoles }) {
@@ -12,7 +11,13 @@ function ProtectedRoute({ allowedRoles }) {
   }
 
   if (allowedRoles && !allowedRoles.includes(user.role)) {
-    return <Navigate to="/" replace />;
+    return (
+      <div style={{ textAlign: 'center', padding: '80px 24px' }}>
+        <h1>Access Denied</h1>
+        <p>You don't have permission to view this page.</p>
+        <Link to="/">Back to Home</Link>
+      </div>
+    );
   }
 
   return <Outlet />;

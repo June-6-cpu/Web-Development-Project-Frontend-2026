@@ -27,4 +27,5 @@ export const cartService = {
   remove: (token, menuItemId) =>
     request(`/cart/items/${menuItemId}`, token, 'DELETE'),
   clear: (token) => request('/cart', token, 'DELETE'),
+  checkout: (token, data) => request('/orders', token, 'POST', data),
 };

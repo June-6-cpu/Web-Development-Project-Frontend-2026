@@ -1,8 +1,7 @@
 
 const API_BASE_URL = 'http://localhost:5151/api'
 
-
-
+// Get all active restaurants (for customers)
 export async function getRestaurants(filters = {}) {
   const queryParams = new URLSearchParams()
 
@@ -27,8 +26,25 @@ export async function getRestaurants(filters = {}) {
   return await response.json()
 }
 
+// Get only the logged-in owner's restaurants
+export async function getMyRestaurants(token) {
+  const response = await fetch(
+    `${API_BASE_URL}/restaurants/my-restaurants`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    }
+  )
 
+  if (!response.ok) {
+    throw new Error('Failed to fetch your restaurants')
+  }
 
+  return await response.json()
+}
+
+// Get restaurant details
 export async function getRestaurantById(id) {
   const response = await fetch(`${API_BASE_URL}/restaurants/${id}`)
 
@@ -39,7 +55,7 @@ export async function getRestaurantById(id) {
   return await response.json()
 }
 
-
+// Get restaurant menu items
 export async function getMenuItems(restaurantId, filters = {}) {
   const queryParams = new URLSearchParams()
 
@@ -48,16 +64,16 @@ export async function getMenuItems(restaurantId, filters = {}) {
   }
 
   if (filters.minPrice !== undefined && filters.minPrice !== '') {
-  queryParams.append('minPrice', filters.minPrice)
-}
+    queryParams.append('minPrice', filters.minPrice)
+  }
 
-if (filters.maxPrice !== undefined && filters.maxPrice !== '') {
-  queryParams.append('maxPrice', filters.maxPrice)
-}
+  if (filters.maxPrice !== undefined && filters.maxPrice !== '') {
+    queryParams.append('maxPrice', filters.maxPrice)
+  }
 
-if (filters.isAvailable !== undefined && filters.isAvailable !== '') {
-  queryParams.append('isAvailable', filters.isAvailable)
-}
+  if (filters.isAvailable !== undefined && filters.isAvailable !== '') {
+    queryParams.append('isAvailable', filters.isAvailable)
+  }
 
   const response = await fetch(
     `${API_BASE_URL}/restaurants/${restaurantId}/menu-items?${queryParams.toString()}`
@@ -70,6 +86,7 @@ if (filters.isAvailable !== undefined && filters.isAvailable !== '') {
   return await response.json()
 }
 
+// Create restaurant
 export async function createRestaurant(restaurantData, token) {
   const response = await fetch(`${API_BASE_URL}/restaurants`, {
     method: 'POST',
@@ -87,6 +104,7 @@ export async function createRestaurant(restaurantData, token) {
   return await response.json()
 }
 
+// Update restaurant
 export async function updateRestaurant(id, restaurantData, token) {
   const response = await fetch(`${API_BASE_URL}/restaurants/${id}`, {
     method: 'PUT',
@@ -104,6 +122,7 @@ export async function updateRestaurant(id, restaurantData, token) {
   return await response.json()
 }
 
+// Deactivate restaurant
 export async function deleteRestaurant(id, token) {
   const response = await fetch(`${API_BASE_URL}/restaurants/${id}`, {
     method: 'DELETE',
@@ -117,6 +136,7 @@ export async function deleteRestaurant(id, token) {
   }
 }
 
+// Create menu item
 export async function createMenuItem(restaurantId, menuItemData, token) {
   const response = await fetch(
     `${API_BASE_URL}/restaurants/${restaurantId}/menu-items`,
@@ -137,6 +157,7 @@ export async function createMenuItem(restaurantId, menuItemData, token) {
   return await response.json()
 }
 
+// Update menu item
 export async function updateMenuItem(id, menuItemData, token) {
   const response = await fetch(`${API_BASE_URL}/menuitems/${id}`, {
     method: 'PUT',
@@ -154,6 +175,7 @@ export async function updateMenuItem(id, menuItemData, token) {
   return await response.json()
 }
 
+// Delete menu item
 export async function deleteMenuItem(id, token) {
   const response = await fetch(`${API_BASE_URL}/menuitems/${id}`, {
     method: 'DELETE',
