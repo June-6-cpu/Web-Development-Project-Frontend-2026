@@ -161,7 +161,7 @@ function Layout() {
         <nav>
           <NavLink to="/">Home</NavLink>
           <NavLink to="/restaurants">Restaurants</NavLink>
-          <NavLink to="/search">Search</NavLink>
+          {(user?.role === 'Customer' || user?.role === 'Admin') && <NavLink to="/search">Search</NavLink>}
 
           {user?.role === 'Customer' && (
             <>
@@ -643,7 +643,7 @@ function RestaurantManagement() {
 }
 
 function MenuManagement() {
-  const { restaurants, error: restaurantsError } = useRestaurants();
+  const { restaurants, error: restaurantsError } = useRestaurants(true);
   const [selectedId, setSelectedId] = useState('');
   const [menuItems, setMenuItems] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -822,7 +822,13 @@ function App() {
         {/* Public pages: Guests and logged-in users */}
         <Route index element={<Home />} />
         <Route path="restaurants" element={<RestaurantList />} />
-        <Route path="search" element={<SearchRestaurants />} />
+        <Route element={<ProtectedRoute allowedRoles={['Customer' , 'Admin']} />}>
+  <Route path="search" element={<SearchRestaurants />} />
+  <Route path="cart" element={<Cart />} />
+  <Route path="my-orders" element={<MyOrders />} />
+  <Route path="checkout" element={<Checkout />} />
+  <Route path="OrderDetails/:id" element={<OrderDetails />} />
+</Route>
         <Route path="restaurants/:id" element={<RestaurantDetails />} />
         <Route path="restaurants/:id/menu" element={<MenuDisplay />} />
         <Route path="restaurants/:id/reviews" element={<RestaurantReviews />} />
