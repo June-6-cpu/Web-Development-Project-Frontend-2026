@@ -54,6 +54,17 @@ export function AuthProvider({ children }) {
     });
   }
 
+
+  async function updateProfile(profileData) {
+    const updatedUser = await authService.updateProfile(profileData, token);
+    setUser(updatedUser);
+    return updatedUser;
+  }
+  
+  async function changePassword(passwordData) {
+    await authService.changePassword(passwordData, token);
+  }
+
   function logout() {
     localStorage.removeItem('token');
     setToken(null);
@@ -62,7 +73,16 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, token, loading, login, register, logout }}
+    value={{
+      user,
+      token,
+      loading,
+      login,
+      register,
+      logout,
+      updateProfile,
+      changePassword,
+    }}
     >
       {children}
     </AuthContext.Provider>

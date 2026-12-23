@@ -1,0 +1,74 @@
+
+.account-settings {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 20px;
+  }
+  
+  .account-settings > h1 {
+    margin-bottom: 8px;
+  }
+  
+  .account-settings > p {
+    color: #666;
+    margin-bottom: 25px;
+  }
+  
+  .settings-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  }
+  
+  .settings-card h2 {
+    margin-bottom: 20px;
+  }
+  
+  .settings-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .settings-card label {
+    font-weight: 600;
+    margin-top: 8px;
+  }
+  
+  .settings-card input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+  }
+  
+  .settings-card input:disabled {
+    background: #f2f2f2;
+    color: #777;
+  }
+  
+  .settings-card button {
+    margin-top: 15px;
+    padding: 12px;
+    background: #fc8019;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  
+  .settings-card button:hover {
+    background: #e66d0b;
+  }
+  
+  .success-message {
+    color: green;
+  }
+  
+  .error-message {
+    color: #d32f2f;
+  }
+  
