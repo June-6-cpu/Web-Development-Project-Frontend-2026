@@ -162,7 +162,7 @@ function Layout() {
         <nav>
           <NavLink to="/">Home</NavLink>
           <NavLink to="/restaurants">Restaurants</NavLink>
-          {(user?.role === 'Customer' || user?.role === 'Admin') && <NavLink to="/search">Search</NavLink>}
+          {user?.role !== 'RestaurantOwner' && <NavLink to="/search">Search</NavLink>}
 
           {user?.role === 'Customer' && (
             <>
