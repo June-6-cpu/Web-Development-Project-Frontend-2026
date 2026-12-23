@@ -1,0 +1,103 @@
+
+.account-settings {
+  width: min(100% - 32px, 620px);
+  margin: 28px auto;
+  padding: 0;
+}
+
+.account-settings > h1 {
+  font-size: 26px;
+  margin-bottom: 5px;
+  color: var(--text);
+}
+
+.account-settings > p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.settings-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+
+.settings-card h2 {
+  font-size: 19px;
+  margin: 0 0 16px;
+  color: var(--text);
+}
+
+.settings-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.settings-card label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.settings-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border: 1px solid var(--input-border);
+  border-radius: 7px;
+  font-size: 14px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.settings-card input:disabled {
+  background: var(--page);
+  cursor: not-allowed;
+}
+
+.settings-card button {
+  width: fit-content;
+  min-width: 145px;
+  padding: 10px 16px;
+  margin-top: 7px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.settings-card button:hover {
+  background: var(--primary-hover);
+}
+
+.settings-card .success-message,
+.settings-card .error-message {
+  font-size: 13px;
+  margin: 5px 0 0;
+}
+
+.success-message {
+  color: #16803c;
+}
+
+.error-message {
+  color: #dc2626;
+}
+
+@media (max-width: 600px) {
+  .account-settings {
+    width: calc(100% - 24px);
+    margin: 20px auto;
+  }
+
+  .settings-card {
+    padding: 16px;
+  }
+}

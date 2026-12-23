@@ -10,6 +10,7 @@ import Dashboard from './pages/Dashboard';
 import MyOrders from './pages/MyOrders';
 import { cartService } from './services/CartService';
 import RestaurantOrders from './pages/RestaurantOrders';
+import AccountSettings from './pages/AccountSettings';
 import Checkout from './pages/Checkout';
 import {
   getRestaurants,
@@ -177,6 +178,7 @@ function Layout() {
           {user?.role === 'RestaurantOwner' && <NavLink to="/manage/orders">Orders</NavLink>}
           {user?.role === 'Admin' && <NavLink to="/dashboard">Dashboard</NavLink>}
           {user?.role === 'Admin' && <NavLink to="/admin/restaurants">Restaurants & Owners</NavLink>}
+          {user && (<NavLink to="/account-settings">Account Settings</NavLink>)}
 
           {user ? (
             <button type="button" className="logout-btn" onClick={logout}>
@@ -805,12 +807,14 @@ function MenuManagement() {
 
 
 
+
 function App() {
   const { user } = useAuth();
 
   return (
     <Routes>
       <Route path="/" element={<Layout />}>
+
         {/* Login and Register */}
         <Route
           path="login"
@@ -821,19 +825,17 @@ function App() {
           element={user ? <Navigate to="/" replace /> : <Register />}
         />
 
-        {/* Public pages: Guests and logged-in users */}
+        {/* Public pages */}
         <Route index element={<Home />} />
         <Route path="restaurants" element={<RestaurantList />} />
-        <Route element={<ProtectedRoute allowedRoles={['Customer' , 'Admin']} />}>
-  <Route path="search" element={<SearchRestaurants />} />
-  <Route path="cart" element={<Cart />} />
-  <Route path="my-orders" element={<MyOrders />} />
-  <Route path="checkout" element={<Checkout />} />
-  <Route path="OrderDetails/:id" element={<OrderDetails />} />
-</Route>
         <Route path="restaurants/:id" element={<RestaurantDetails />} />
         <Route path="restaurants/:id/menu" element={<MenuDisplay />} />
         <Route path="restaurants/:id/reviews" element={<RestaurantReviews />} />
+
+        {/* Customer and Admin pages */}
+        <Route element={<ProtectedRoute allowedRoles={['Customer', 'Admin']} />}>
+          <Route path="search" element={<SearchRestaurants />} />
+        </Route>
 
         {/* Customer pages */}
         <Route element={<ProtectedRoute allowedRoles={['Customer']} />}>
@@ -855,11 +857,28 @@ function App() {
           <Route path="admin/restaurants" element={<AdminRestaurants />} />
         </Route>
 
+        {/* Account Settings - All logged-in users */}
+        <Route
+          element={
+            <ProtectedRoute
+              allowedRoles={['Customer', 'RestaurantOwner', 'Admin']}
+            />
+          }
+        >
+          <Route
+            path="account-settings"
+            element={<AccountSettings />}
+          />
+        </Route>
+
+        {/* Unknown routes */}
         <Route path="*" element={<Navigate to="/" replace />} />
+
       </Route>
     </Routes>
   );
 }
+
 
 
 

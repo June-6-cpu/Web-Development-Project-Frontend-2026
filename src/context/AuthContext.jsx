@@ -46,12 +46,20 @@ export function AuthProvider({ children }) {
   async function register(userData) {
     await authService.register(userData);
 
-    // Registration returns a user, not a JWT.
-    // Log in immediately after successful registration.
     await login({
       email: userData.email,
       password: userData.password,
     });
+  }
+
+  async function updateProfile(profileData) {
+    const updatedUser = await authService.updateProfile(profileData, token);
+    setUser(updatedUser);
+    return updatedUser;
+  }
+
+  async function changePassword(passwordData) {
+    await authService.changePassword(passwordData, token);
   }
 
   function logout() {
@@ -62,7 +70,16 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, token, loading, login, register, logout }}
+      value={{
+        user,
+        token,
+        loading,
+        login,
+        register,
+        logout,
+        updateProfile,
+        changePassword,
+      }}
     >
       {children}
     </AuthContext.Provider>
