@@ -1,0 +1,31 @@
+.ai-assistant-launcher {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 18px 12px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #e85d2a;
+  box-shadow: 0 8px 24px rgba(32, 36, 45, 0.22);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ai-assistant-launcher:hover {
+  background: #d94d1b;
+}
+
+.ai-assistant-launcher-mark {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 12px;
+}
